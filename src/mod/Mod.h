@@ -2,14 +2,16 @@
 
 #include "ll/api/mod/NativeMod.h"
 
-namespace my_mod {
+namespace bulrapi {
 
-class MyMod {
+/// Mod entry point. The mod owns no UI of its own: it publishes BedrockUILib's
+/// widgets to script engines through LegacyRemoteCall.
+class Mod {
 
 public:
-    static MyMod& getInstance();
+    static Mod& getInstance();
 
-    MyMod() : mSelf(*ll::mod::NativeMod::current()) {}
+    Mod() : mSelf(*ll::mod::NativeMod::current()) {}
 
     [[nodiscard]] ll::mod::NativeMod& getSelf() const { return mSelf; }
 
@@ -22,12 +24,8 @@ public:
     /// @return True if the mod is disabled successfully.
     bool disable();
 
-    // TODO: Implement this method if you need to unload the mod.
-    // /// @return True if the mod is unloaded successfully.
-    // bool unload();
-
 private:
     ll::mod::NativeMod& mSelf;
 };
 
-} // namespace my_mod
+} // namespace bulrapi

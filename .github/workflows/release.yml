@@ -2,21 +2,14 @@ on:
   release:
     types:
       - published
-  
+
 jobs:
   build:
     runs-on: windows-latest
-    strategy:
-      matrix:
-        target_type:
-          - server
-          - client
     steps:
       - uses: actions/checkout@v7
 
       - uses: xmake-io/github-action-setup-xmake@v1
-        # with:
-        #   xmake-version: branch@master
 
       - uses: actions/cache@v6
         with:
@@ -27,22 +20,29 @@ jobs:
             xmake-
 
       - name: Setup LLVM
-        uses: ZhongRuoyu/setup-llvm@v0
+        uses: Zhongruoyu/setup-llvm@v0
         with:
           llvm-version: 22
 
       - run: |
           xmake repo -u
 
-      - run: |
-          xmake f -a x64 -m release -p windows --target_type=${{ matrix.target_type }} -y
+      # Version comes from the release tag: the modpacker writes it into the
+      # shipped manifest.
+      - name: Derive version from tag
+        shell: pwsh
+        run: |
+          $version = "${{ github.ref_name }}".TrimStart('v')
+          "BULRAPI_VERSION=$version" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
 
-      - run: |
+      - name: Build
+        run: |
+          xmake f -a x64 -m release -p windows --target_type=client -y
           xmake -w -y
 
       - uses: actions/upload-artifact@v7
         with:
-          name: ${{ github.event.repository.name }}-${{ github.sha }}-${{ matrix.target_type }}-windows-x64
+          name: ${{ github.event.repository.name }}-${{ github.sha }}-client-windows-x64
           path: |
             bin/
 
@@ -67,28 +67,23 @@ jobs:
       - update-release-notes
     permissions:
       contents: write
-    strategy:
-      matrix:
-        target_type:
-          - server
-          - client
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
 
       - uses: actions/download-artifact@v8
         with:
-          name: ${{ github.event.repository.name }}-${{ github.sha }}-${{ matrix.target_type }}-windows-x64
+          name: ${{ github.event.repository.name }}-${{ github.sha }}-client-windows-x64
           path: artifact
 
       - run: |
-          cp CHANGELOG.md LICENSE README.md artifact/
+          cp CHANGELOG.md LICENSE README.md README.zh.md lip.toml artifact/
 
       - run: |
-          zip -r ../${{ github.event.repository.name }}-${{ matrix.target_type }}-windows-x64.zip *
+          zip -r ../${{ github.event.repository.name }}-client-windows-x64.zip *
         working-directory: artifact
 
       - uses: softprops/action-gh-release@v3
         with:
           files: |
-            ${{ github.event.repository.name }}-${{ matrix.target_type }}-windows-x64.zip
+            ${{ github.event.repository.name }}-client-windows-x64.zip

@@ -549,3 +549,7 @@ fabric.properties
 # Project specific ignores
 /.idea/
 /bin/
+
+# The local package recipe for BedrockUILib ships with this project.
+!repos/packages/
+!repos/packages/**
