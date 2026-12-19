@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [0.1.0] - 2026-12-05
+## [0.1.0] - 2026-12-19
 
 ### Added
 
@@ -25,3 +25,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `manifest.json`, links LegacyRemoteCall's import library and registers its
   callbacks through the official `RemoteCallAPI.h`. There is no run-time
   symbol lookup.
+- Both dependencies come from xmake packages (`legacyremotecall` and
+  `bedrockuilib` from `neverforward/xmake-repo`), so one configure builds
+  everything.

@@ -39,7 +39,7 @@ option_end()
 -- The client target is LeviLamina 26.60.x; the range follows the 26.60 releases so
 -- a new patch is picked up without editing this file.
 add_requires("levilamina 26.60.*", {configs = {target_type = "client"}})
-add_requires("bedrockuilib 26.60.1", {configs = {target_type = "client"}})
+add_requires("bedrockuilib 26.60.2", {configs = {target_type = "client"}})
 add_requires("levibuildscript")
 
 -- LegacyRemoteCall, the way GMLIB does it: the package fetches the source and builds

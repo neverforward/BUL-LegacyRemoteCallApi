@@ -24,7 +24,7 @@ the modal host, and one general door for changing a live window (`bul::editWindo
 
 - Windows x64, Minecraft Bedrock GDK client (1.26.60.x) via LeviLauncher.
 - LeviLamina client 26.60.x.
-- [BedrockUILib](https://github.com/neverforward/BedrockUILib) 26.60.1 or newer in
+- [BedrockUILib](https://github.com/neverforward/BedrockUILib) 26.60.2 or newer in
   the same instance's `mods/`.
 - [LegacyRemoteCall](https://github.com/LiteLDev/LegacyRemoteCall) v0.23.0, which LSE
   installs on the client. This mod links its import library and declares it as a
