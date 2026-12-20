@@ -5,7 +5,7 @@ version = "0.1.0"
 [info]
 name = "BUL-LegacyRemoteCallApi"
 description = "Script API for BedrockUILib: LSE plugins build the library's windows over LegacyRemoteCall."
-tags = ["platform:levilamina", "type:script-api", "ui"]
+tags = ["library", "script-api", "ui","lse"]
 logo = "https://github.com/neverforward/BedrockUILib/raw/refs/heads/main/assets/icon.png"
 
 # Client-only: BedrockUILib draws inside the game's own UI pass and has no server
